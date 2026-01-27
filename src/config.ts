@@ -2,7 +2,7 @@
  * Configuration parsing and validation for Twilio WhatsApp plugin
  */
 
-import type { TwilioWhatsAppConfig, ResolvedAccount } from "./types.js";
+import type { TwilioWhatsAppConfig, TwilioWhatsAppAccountConfig, ResolvedAccount } from "./types.js";
 
 const DEFAULT_CONFIG: TwilioWhatsAppConfig = {
   enabled: true,
@@ -60,12 +60,12 @@ function parseStringArray(value: unknown): string[] | undefined {
   return value.filter((v): v is string => typeof v === "string");
 }
 
-function parseAccounts(value: unknown): Record<string, TwilioWhatsAppConfig["accounts"]> | undefined {
+function parseAccounts(value: unknown): TwilioWhatsAppConfig["accounts"] {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     return undefined;
   }
 
-  const result: Record<string, any> = {};
+  const result: Record<string, TwilioWhatsAppAccountConfig> = {};
   for (const [key, account] of Object.entries(value as Record<string, unknown>)) {
     if (account && typeof account === "object" && !Array.isArray(account)) {
       const acc = account as Record<string, unknown>;
