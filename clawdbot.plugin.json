@@ -1,0 +1,149 @@
+{
+  "id": "twilio-whatsapp",
+  "channels": ["twilio-whatsapp"],
+  "uiHints": {
+    "accountSid": {
+      "label": "Twilio Account SID",
+      "placeholder": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "authToken": {
+      "label": "Twilio Auth Token",
+      "sensitive": true
+    },
+    "phoneNumber": {
+      "label": "Twilio WhatsApp Number",
+      "placeholder": "+14155238886",
+      "help": "Your Twilio WhatsApp-enabled phone number (with country code)"
+    },
+    "dmPolicy": {
+      "label": "DM Policy",
+      "help": "Access control for direct messages (pairing, allowlist, or open)"
+    },
+    "allowFrom": {
+      "label": "Allowed Phone Numbers",
+      "help": "Phone numbers allowed to message (E.164 format, e.g. +15551234567)"
+    },
+    "webhook.port": {
+      "label": "Webhook Port",
+      "help": "Local port for the webhook server (default: 3000)"
+    },
+    "webhook.path": {
+      "label": "Webhook Path",
+      "help": "URL path for webhooks (default: /webhook/twilio-whatsapp)"
+    },
+    "webhook.publicUrl": {
+      "label": "Public Webhook URL",
+      "help": "Public URL for Twilio to send webhooks to (required for production)",
+      "placeholder": "https://your-domain.com"
+    },
+    "statusCallback": {
+      "label": "Status Callback URL",
+      "help": "Optional URL for delivery status updates",
+      "advanced": true
+    },
+    "validateSignature": {
+      "label": "Validate Twilio Signature",
+      "help": "Verify that webhooks are from Twilio (recommended for production)",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "accountSid": {
+        "type": "string",
+        "pattern": "^AC[a-f0-9]{32}$"
+      },
+      "authToken": {
+        "type": "string"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "pattern": "^\\+[1-9]\\d{1,14}$"
+      },
+      "dmPolicy": {
+        "type": "string",
+        "enum": ["pairing", "allowlist", "open"],
+        "default": "pairing"
+      },
+      "allowFrom": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$"
+        }
+      },
+      "webhook": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "default": 3000
+          },
+          "path": {
+            "type": "string",
+            "default": "/webhook/twilio-whatsapp"
+          },
+          "publicUrl": {
+            "type": "string"
+          },
+          "bind": {
+            "type": "string",
+            "default": "0.0.0.0"
+          }
+        }
+      },
+      "statusCallback": {
+        "type": "string"
+      },
+      "validateSignature": {
+        "type": "boolean",
+        "default": true
+      },
+      "mediaMaxMb": {
+        "type": "number",
+        "minimum": 0,
+        "default": 16
+      },
+      "accounts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "accountSid": {
+              "type": "string"
+            },
+            "authToken": {
+              "type": "string"
+            },
+            "phoneNumber": {
+              "type": "string"
+            },
+            "dmPolicy": {
+              "type": "string",
+              "enum": ["pairing", "allowlist", "open"]
+            },
+            "allowFrom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@clawdbot/twilio-whatsapp",
+  "version": "0.1.0",
+  "description": "Twilio WhatsApp Business API channel plugin for Clawdbot",
+  "author": "TJ Kuben",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "clawdbot": {
+    "extensions": ["./index.ts"],
+    "channel": {
+      "id": "twilio-whatsapp",
+      "label": "Twilio WhatsApp",
+      "selectionLabel": "WhatsApp (Twilio Business API)",
+      "docsPath": "/channels/twilio-whatsapp",
+      "docsLabel": "twilio-whatsapp",
+      "blurb": "WhatsApp messaging via Twilio Business API with webhooks.",
+      "order": 25,
+      "aliases": ["twilio-wa", "twa"]
+    },
+    "install": {
+      "npmSpec": "@clawdbot/twilio-whatsapp",
+      "defaultChoice": "npm"
+    }
+  },
+  "keywords": [
+    "clawdbot",
+    "clawdbot-plugin",
+    "whatsapp",
+    "twilio",
+    "messaging",
+    "chatbot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kit-clawdbot/clawdbot-twilio-whatsapp.git"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "clawdbot.plugin.json",
+    "README.md"
+  ],
+  "dependencies": {
+    "twilio": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
